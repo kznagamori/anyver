@@ -37,6 +37,9 @@ S は 05、I は 06、G は 09 の境界規則、P0 は 10、PK と VC は 12、
 | [FR-27 パッケージ管理コマンド自身の更新](requirements/functional.md#fr-27-パッケージ管理コマンド自身の更新) | 08 の node・python、12 §3.7・5 | PK-20、PK-23、PK-24、V-17 |
 | [FR-28 日本語の出力とコンソールの復元](requirements/functional.md#fr-28-日本語の出力とコンソールの復元) | 05 §6.4、08 各ツール、13 §3.5 | S-22、S-23、PK-25、PK-26 |
 | [FR-29 外部の Node.js 系ツールとの共存](requirements/functional.md#fr-29-外部の-nodejs-系ツールとの共存) | 08 §7、12 §3.8・5 | PK-23、PK-29、PK-30、V-56〜V-59 |
+| [FR-30 CLI の info オプション](requirements/functional.md#fr-30-cli-の-info-オプション) | DEC-77・DEC-78、FR-32、04 §5 の本体版表記 | 標準出力の 6 項目、タグの有無、全文の照合、終了コード |
+| [FR-31 GUI の About ウィンドウ](requirements/functional.md#fr-31-gui-の-about-ウィンドウ) | DEC-77・DEC-78、FR-32、09 §4 の画面構成 | 右端からの起動、アプリアイコン、共通項目、TextBox の全文 |
+| [FR-32 第三者ライセンスの自動生成と取り込み](requirements/functional.md#fr-32-第三者ライセンスの自動生成と取り込み) | DEC-79・DEC-80 | 配布物ごとの依存の追加・削除、開発専用依存の除外、失敗時のビルド停止 |
 | [NFR-01 常設変更の限定](requirements/nonfunctional.md#nfr-01-常設変更の限定) | 01 §7、06 §2〜5 | I-01、I-02、I-04、I-13、I-14 |
 | [NFR-02 取り消し可能性](requirements/nonfunctional.md#nfr-02-取り消し可能性) | 06 §6、08 §7 | I-03、I-16、I-17、I-19、V-18 |
 | [NFR-03 shim の起動性能](requirements/nonfunctional.md#nfr-03-shim-の起動性能) | 05 §11、10 §4、DEC-75・DEC-76 | P0-2、S-15、V-01 |

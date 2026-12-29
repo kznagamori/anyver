@@ -4,9 +4,12 @@
 
 | 文書 | 内容 |
 | --- | --- |
-| [機能要求](requirements/functional.md) | FR-01〜FR-29。導入、切り替え、実行、診断、取り消し、他ツールとの連携 |
+| [機能要求](requirements/functional.md) | FR-01〜FR-32。導入、切り替え、実行、診断、取り消し、他ツールとの連携、アプリ情報とライセンスの表示 |
+| [FR-30 CLI の info オプション](requirements/functional.md#fr-30-cli-の-info-オプション) | `anyver --info` で表示する情報 |
+| [FR-31 GUI の About ウィンドウ](requirements/functional.md#fr-31-gui-の-about-ウィンドウ) | 右端のアイコン、アプリ情報、ライセンスの TextBox |
+| [FR-32 第三者ライセンスの自動生成と取り込み](requirements/functional.md#fr-32-第三者ライセンスの自動生成と取り込み) | 使用パッケージの走査と `THIRD-PARTY-LICENSES.txt` の生成・利用 |
 | [非機能要求](requirements/nonfunctional.md) | NFR-01〜NFR-09。環境への影響、性能、透過性、非対話実行、通信、依存、更新、検証 |
-| [質問と決定事項](decisions.md) | 質問のルール、従来の決定への参照、今回確定した測定方法 |
+| [質問と決定事項](decisions.md) | 質問のルール、既存の決定、性能の測定方法、アプリ情報とライセンスの扱い |
 | [ID 対応表](traceability.md) | 要求ごとの本文へのリンク、定義元、関連する既存の試験・検証項目 |
 
 実装・表示・テストの個別仕様は未整備。詳細の参照先は[設計資料の索引](../idea/README.md)とする。
@@ -24,4 +27,4 @@
 | FR | なし | — |
 | NFR | なし | — |
 
-[既存の要求定義](../idea/01-requirements.md)とリポジトリ履歴を確認し、全 38 件の ID を維持した。
+[既存の要求定義](../idea/01-requirements.md)の 38 件を維持し、FR-30〜FR-32 を追加した。現行の要求は計 41 件。
