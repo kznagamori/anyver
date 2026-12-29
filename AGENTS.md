@@ -26,12 +26,12 @@ anyver は、Node.js、Python、Go などの開発ツールを複数バージョ
 | `docs/features/` | 予定 | 機能追加の検討資料 |
 | `docs/guide/` | 予定 | 使用方法ドキュメント。画像は `docs/guide/images/` |
 | `tests/` | 予定 | 共通のテストと手動テスト用 Excel ファイルの作成スクリプト。生成物は `tests/results/` に置き、Git の管理対象外にする |
-| `scripts/` | 予定 | スクリーンショット撮影用、第三者ライセンスファイル生成用、指示ファイル確認用のスクリプト。導入・配布用スクリプトの計画は `docs/idea/03-architecture.md` を参照 |
+| `scripts/` | 一部既存 | 指示ファイル確認用のスクリプト。スクリーンショット撮影用と第三者ライセンスファイル生成用は予定。導入・配布用スクリプトの計画は `docs/idea/03-architecture.md` を参照 |
 | `THIRD-PARTY-LICENSES.txt` | 予定 | 自動生成する第三者ライセンスファイル |
 | `assets/` | 既存 | アプリのアイコン |
 | `<対象フォルダー>/AGENTS.md` | 必要時 | 対象フォルダー以下に固有の指示 |
 | `.agents/skills/<名前>/SKILL.md` | 使用時 | 手順の多い定型作業 |
-| `.codex/hooks.json` | 予定 | `AGENTS.md` を確認する Codex フック |
+| `.codex/hooks.json` | 既存 | `AGENTS.md` を確認する Codex フック |
 | `.github/` | 使用時 | GitHub Actions のワークフロー、Dependabot の設定 |
 
 成果物が必要になった時点で配置先を作る。不要なファイルや空のフォルダーは作らない。
@@ -102,3 +102,4 @@ anyver は、Node.js、Python、Go などの開発ツールを複数バージョ
 - ルートは全作業に共通の指示に絞る。固有のルールは対象フォルダーの `AGENTS.md`、定型作業は `.agents/skills/`、仕様は `docs/specs/` に置く。存在しない対象のために下位の指示ファイルを作らない。作業履歴は指示ファイルに記録しない。
 - ルールを追加するのはフェーズ完了時、ユーザーから依頼があった時、同じ指摘を 2 回受けた時に限る。追加前に既存ルールとの統合と不要なルールの削除を検討する。
 - リポジトリルートから対象フォルダーまでの有効な指示の合計は `project_doc_max_bytes`（既定 32 KiB）以内に収める。
+- フックが使えない場合は、指示ファイルの変更後にリポジトリルートで `python scripts/check_agents.py`（Linux では `python3 scripts/check_agents.py`）を実行する。Python 3.8 以上と Git が必要。上限を変えている場合は `--project-doc-max-bytes <バイト数>` を指定する。フックにも同じ上限を適用する場合は、Codex を起動する環境で `ANYVER_PROJECT_DOC_MAX_BYTES` に値を設定する。
