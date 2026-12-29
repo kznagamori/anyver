@@ -5,11 +5,14 @@
 | 文書 | 内容 |
 | --- | --- |
 | [機能要求](requirements/functional.md) | FR-01〜FR-32。導入、切り替え、実行、診断、取り消し、他ツールとの連携、アプリ情報とライセンスの表示 |
-| [FR-30 CLI の info オプション](requirements/functional.md#fr-30-cli-の-info-オプション) | `anyver --info` で表示する情報 |
+| [目的と要求の対応](requirements/README.md#目的と要求の対応) | 設計資料の 6 つの目的と判定する要求 |
+| [似た操作の違いと理由](requirements/README.md#似た操作の違いと理由) | 導入、切り替え、実行環境、取り消し、情報表示の使い分け |
+| [未確定事項](requirements/README.md#未確定事項) | 検証時期と次の設計への影響 |
+| [FR-30 CLI の info オプション](requirements/functional.md#fr-30-cli-の-info-オプション) | 初回公開から必須の `anyver --info` と設定エラー時の扱い |
 | [FR-31 GUI の About ウィンドウ](requirements/functional.md#fr-31-gui-の-about-ウィンドウ) | 右端のアイコン、アプリ情報、ライセンスの TextBox |
 | [FR-32 第三者ライセンスの自動生成と取り込み](requirements/functional.md#fr-32-第三者ライセンスの自動生成と取り込み) | 使用パッケージの走査と `THIRD-PARTY-LICENSES.txt` の生成・利用 |
 | [非機能要求](requirements/nonfunctional.md) | NFR-01〜NFR-09。環境への影響、性能、透過性、非対話実行、通信、依存、更新、検証 |
-| [質問と決定事項](decisions.md) | 質問のルール、既存の決定、性能の測定方法、アプリ情報とライセンスの扱い |
+| [質問と決定事項](decisions.md) | 質問のルール、既存の決定、DEC-75〜DEC-83 |
 | [ID 対応表](traceability.md) | 要求ごとの本文へのリンク、定義元、関連する既存の試験・検証項目 |
 
 実装・表示・テストの個別仕様は未整備。詳細の参照先は[設計資料の索引](../idea/README.md)とする。
