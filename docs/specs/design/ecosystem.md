@@ -20,16 +20,18 @@
 | dart・flutter | 各 JSON 一覧から取得。Dart は .sha256sum、Flutter は一覧の sha256。各々の PUB_CACHE を D/pub-cache にし、同 bin を共有。両者が有効な exec は dart 側の値を採る。 |
 | android-sdk | android-sdk 内蔵処理が配布 XML から URL と SHA-1 を返す。cmdline-tools/latest 配下へ移し bin、platform-tools、emulator を走査。ANDROID_HOME は I、ANDROID_USER_HOME は D/user。JAVA_HOME・ANDROID_SDK_ROOT を除く。requires に java を指定。 |
 
+`auto_reshim` は既定 false。go・node・python・dotnet・rust・pnpm・dart・flutter・android-sdk で有効にする。`default_version` は公開ごとに見直し、node・java・dotnet は最新 LTS 系列、python は新系列公開後およそ半年を前系列とする暫定方針（V-42）、他は未指定とする。`plain_path` は両 WinLibs・flutter・android-sdk に指定する。
+
 rustup は Windows の x86_64-pc-windows-gnu（既定）と msvc 版、Linux の x86_64-unknown-linux-gnu だけを受け付ける。RUSTUP_HOME と CARGO_HOME を D/rustup、D/cargo に設定。未配置なら host 対応の rustup-init を SHA-256 検証後、PATH を変更せず既定ツールチェーンなしで導入。自己更新を止め、指定版と host のツールチェーンを導入する。Windows GNU で D/cargo/config.toml がない場合のみ [Rust の設定例](../../idea/08-tools.md)の対象別 rustflags で3つのリンカー引数を設定し、場所と内容を知らせる。既存ファイルを上書きしない。I/anyver-rustup.txt に版と host を1行で書き、中継コマンド名を base に返す。単版削除は保存済み host で `rustup toolchain uninstall` を呼ぶ。
 
 新規導入時のみ [準備資料第7.1節](../../idea/13-tool-setup.md)の対象に notes を表示する。Rust は Windows の C/C++ 連携または Linux の C コンパイラー、両 WinLibs はグローバル設定と競合、Linux の .NET は必要なパッケージ、Flutter は Git と Windows のプラグイン要件、Android はライセンス同意と連携手順を案内する。他には付けない。日本語がなければ英語、`-q` では抑止。OS 側の準備と任意設定は変更せず DS-38 で案内する。
 
 ## DS-36 追加コマンドと自己更新
 
-- Node.js は npm・npx の同梱起動用ファイルを post で除き、選択版の node に各 CLI の JS を渡す。npm_config_prefix は D/npm、npm_config_cache は C、COREPACK_HOME は C/corepack。Windows は D/npm、Linux は D/npm/bin を共有する。
-- npm に限り `--require` で I/anyver-npm-guard.cjs を読み込む。[Node.js の判定表](../../idea/08-tools.md)に従い最初の非オプションが install または別名、グローバル指定あり、後続に npm または npm@ で始まる対象あり、明示の `--prefix` なしの場合だけ、その1回の prefix を I に変更し stderr で対象を1行通知する。update、類似名、対象外形式は素通し。引数・終了コードを保ち、判定処理でファイルを書かない。
+- Node.js は両 OS で [Node.js の同梱定義](../../idea/08-tools.md)の guard 本文を post.write で I/anyver-npm-guard.cjs に配置する。Windows に限り I 直下の npm・npx の拡張子なし、.cmd、.ps1 の計6ファイルを post.delete で除く。Linux の bin 内のリンクは残す。shim の launch は選択版の node に npm-cli.js または npx-cli.js を渡す。npm_config_prefix は D/npm、npm_config_cache は C、COREPACK_HOME は C/corepack。Windows は D/npm、Linux は D/npm/bin を共有する。
+- npm に限り `--require` で I/anyver-npm-guard.cjs を読み込む。[Node.js の判定表](../../idea/08-tools.md)に従い最初の非オプションが install または別名、グローバル指定あり、後続に npm または npm@ で始まる対象あり、明示の `--prefix` なしの場合だけ、その1回の prefix を I に変更し stderr で対象を1行通知する。update、類似名、対象外形式は素通し。引数・終了コードを保ち、判定処理でファイルを書かない。実体を直接起動した場合や `exec` が先に起動用ファイルを見つけた場合はこの振り分けが働かない。
 - Windows の pip・pip3 は選択版の `python.exe -m pip`、python3 は同 exe を使う。`pip install --upgrade pip` はその版だけを更新。pip 追加コマンドは版固有であり、別版にない場合の探索は DS-21。直接起動で追加した分は次の shim 終了時または手動走査で反映する。
-- yarn は npm から追加。2 以降は YARN_GLOBAL_FOLDER を D/yarn にして清掃対象外とし、1 の外部キャッシュを移さない。管理版 pnpm は独立した D に PNPM_HOME、D/state と C に状態・キャッシュを向け、通知を無効化する。D/bin の共有には `anyver exec -- pnpm add -g <名前>` を使う。プロジェクト指定による pnpm 自身の取得を妨げない。別ドライブのストア、npm・corepack 経由の保存先は移さない。
+- yarn は npm から追加。2 以降は YARN_GLOBAL_FOLDER を D/yarn にして清掃対象外とし、1 の外部キャッシュを移さない。管理版 pnpm は独立した D に PNPM_HOME、D/state と C に状態・キャッシュを向け、通知を無効化する。通常の shim は D/bin を PATH に加えないため、グローバル先が PATH に必要な条件では追加に失敗する。D/bin の共有には `anyver exec -- pnpm add -g <名前>` を使う。プロジェクト指定による pnpm 自身の取得を妨げない。別ドライブのストア、npm・corepack 経由の保存先は移さない。
 - 外部が PATH の先頭なら外部、shim 優先で未指定なら素通し。既存の設定・データを消さず D-18・19・24 で実際の選択先を示す。誤って共有先に入れた npm は `npm uninstall -g npm` で除去し、選択版で更新を再試行する。管理対象自体の版変更は use、削除・再導入は DS-19。rustup 自体を削除済みなら `uninstall rust --all` で残る記録を片付けて入れ直す。
 
 ## DS-37 VS Code と子プロセス
