@@ -55,6 +55,25 @@
 | NFR-08 | [DS-02](design/foundation.md#ds-02-ビルドと配布)、[DS-04](design/foundation.md#ds-04-自動検証)、[DS-06](design/foundation.md#ds-06-ルートと保存形式)、[DS-07](design/foundation.md#ds-07-排他と公開順)、[DS-11](design/cli.md#ds-11-選択の保存と解除)、[DS-17](design/install.md#ds-17-通信と検証)、[DS-18](design/install.md#ds-18-導入の確定)、[DS-19](design/install.md#ds-19-ツール削除)、[DS-20](design/install.md#ds-20-キャッシュ清掃)、[DS-26](design/runtime.md#ds-26-再走査)、[DS-27](design/runtime.md#ds-27-衝突判定と公開)、[DS-34](design/integration.md#ds-34-本体更新)、[DS-39](design/gui.md#ds-39-起動と呼出境界)、[DS-40](design/gui.md#ds-40-画面別の要求と応答) | [UI-01](ui/gui.md#ui-01-共通操作と状態)、[UI-06](ui/gui.md#ui-06-設定)、[UI-07](ui/gui.md#ui-07-about) | [ST-11](testing/system-auto.md#st-11)、[ST-30](testing/system-auto.md#st-30)、[ST-41](testing/system-auto.md#st-41)、[ST-42](testing/system-auto.md#st-42)、[ST-43](testing/system-auto.md#st-43)、[ST-63](testing/system-manual.md#st-63) | 競合、更新後の参照専用、CLI 版と GUI 版。`self update` は CLI のみ。 |
 | NFR-09 | [DS-02](design/foundation.md#ds-02-ビルドと配布)、[DS-04](design/foundation.md#ds-04-自動検証)、[DS-17](design/install.md#ds-17-通信と検証)、[DS-18](design/install.md#ds-18-導入の確定)、[DS-21](design/runtime.md#ds-21-コマンドの解決と失敗)、[DS-29](design/integration.md#ds-29-ルート選択と導入)、[DS-30](design/integration.md#ds-30-組み込みと台帳)、[DS-31](design/integration.md#ds-31-path-とプロファイル)、[DS-32](design/integration.md#ds-32-取消と撤去) | 対象外 | [ST-44](testing/system-auto.md#st-44) | 隔離した自動試験環境が対象。GUI サービスの自動検査と実機表示は DEC-87 で区別。 |
 
+## E2E テストの対応
+
+[実行条件と対象外の扱い](testing/e2e.md)に従い、一連の操作で直接確認する ID を示す。表示の対象外は CLI・シェル・外部アプリの操作だけで AnyVer の GUI を使わないもの。要求単位の判定は上表のシステムテストで行う。
+
+| E2E テスト ID | 要求 ID | 実装 ID | 表示 ID |
+| --- | --- | --- | --- |
+| [E2E-01](testing/e2e-auto.md#e2e-01) | FR-01、FR-02、FR-03、FR-05、FR-10、FR-12、FR-21、FR-22、FR-23、FR-24、NFR-01、NFR-02、NFR-05、NFR-09 | DS-04、DS-08、DS-09、DS-10、DS-11、DS-12、DS-13、DS-15、DS-16、DS-17、DS-18、DS-21、DS-26、DS-27、DS-29、DS-30、DS-31、DS-32 | 対象外 |
+| [E2E-02](testing/e2e-auto.md#e2e-02) | FR-01、FR-05、FR-07、FR-11、NFR-06、NFR-08 | DS-09、DS-12、DS-17、DS-18、DS-21、DS-33 | 対象外 |
+| [E2E-03](testing/e2e-auto.md#e2e-03) | FR-03、FR-04、FR-05、FR-08、NFR-04 | DS-09、DS-10、DS-11、DS-21、DS-22、DS-23、DS-25 | 対象外 |
+| [E2E-04](testing/e2e-auto.md#e2e-04) | FR-05、FR-16、FR-17 | DS-09、DS-21、DS-22、DS-23 | 対象外 |
+| [E2E-05](testing/e2e-auto.md#e2e-05) | FR-03、FR-09、FR-15、FR-18 | DS-11、DS-21、DS-22、DS-26、DS-27、DS-33 | 対象外 |
+| [E2E-06](testing/e2e-auto.md#e2e-06) | FR-01、FR-03、FR-05、FR-06、NFR-08 | DS-09、DS-11、DS-17、DS-18、DS-21 | 対象外 |
+| [E2E-07](testing/e2e-auto.md#e2e-07) | FR-01、FR-07、FR-25、FR-33、NFR-05 | DS-08、DS-09、DS-11、DS-18、DS-19、DS-20、DS-21、DS-27 | 対象外 |
+| [E2E-08](testing/e2e-auto.md#e2e-08) | FR-05、FR-23、NFR-08 | DS-13、DS-17、DS-21、DS-26、DS-27、DS-34 | 対象外 |
+| [E2E-09](testing/e2e-manual.md#e2e-09) | FR-05、FR-10、FR-11、FR-26、NFR-01、NFR-02 | DS-21、DS-30、DS-31、DS-32、DS-33、DS-38 | 対象外 |
+| [E2E-10](testing/e2e-manual.md#e2e-10) | FR-03、FR-05、FR-19 | DS-09、DS-11、DS-21、DS-37 | 対象外 |
+| [E2E-11](testing/e2e-manual.md#e2e-11) | FR-01、FR-02、FR-03、FR-05、FR-11、FR-35 | DS-09、DS-11、DS-12、DS-16、DS-18、DS-21、DS-33、DS-39、DS-40 | UI-01、UI-02、UI-03、UI-04、UI-05 |
+| [E2E-12](testing/e2e-manual.md#e2e-12) | FR-23、FR-31、FR-33、FR-35、NFR-08 | DS-07、DS-13、DS-19、DS-20、DS-34、DS-39、DS-40 | UI-01、UI-03、UI-06、UI-07 |
+
 ## 要求本文と既存資料
 
 要求のリンク先に受け入れ条件を示す。右欄は実施結果を表さない。結合・GUI 検証は DEC-85・87、ビルドと GUI 配置は DEC-86・88、FR-21・22 の権限制限失敗時は DEC-89、CLI と GUI の版が異なる場合は DEC-90 を適用する。
