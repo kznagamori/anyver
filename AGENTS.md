@@ -18,8 +18,8 @@ anyver は、Node.js、Python、Go などの開発ツールを複数バージョ
 | `docs/specs/traceability.md` | 既存 | 要求・実装・表示・テスト仕様の ID 対応表 |
 | `docs/specs/decisions.md` | 既存 | 質問と決定事項、質問のルール、共通方針 |
 | `docs/specs/requirements/` | 既存 | 要求仕様書 |
-| `docs/specs/design/` | 予定 | 実装仕様書 |
-| `docs/specs/ui/` | 予定 | 表示仕様書 |
+| `docs/specs/design/` | 既存 | 実装仕様書 |
+| `docs/specs/ui/` | 既存 | GUI の表示仕様書 |
 | `docs/specs/testing/` | 予定 | テスト仕様書 |
 | `docs/plans/` | 予定 | 実装前のテスト結果、案件ごとの進捗と実行プロンプト、引き継ぎメモ |
 | `docs/bugs/` | 予定 | バグ報告書 |
@@ -39,7 +39,7 @@ anyver は、Node.js、Python、Go などの開発ツールを複数バージョ
 ## 技術スタックと構成
 
 - Go 1.26 以上を前提とする単一モジュール `github.com/kznagamori/anyver`。CLI は Cobra、ログは標準の `log/slog`、ツール定義は TOML。将来の GUI は Wails v3、Svelte、TypeScript、Vite を使う設計。
-- `cmd/anyver/` は本体、`cmd/anyver-shim/` は shim、`internal/` は内部パッケージ、`manifests/` は同梱マニフェストの予定地。依存関係は [docs/idea/03-architecture.md](docs/idea/03-architecture.md) の 9 節、CLI と GUI に共通の境界は [docs/idea/09-gui.md](docs/idea/09-gui.md) の 3 節を参照する。
+- 開発用ツールチェーン、配置、依存関係は [DS-01](docs/specs/design/foundation.md#ds-01-構成と依存)、CLI と GUI の共通サービスの境界は [DS-05](docs/specs/design/foundation.md#ds-05-共通サービス)、GUI の起動と呼出境界は [DS-39](docs/specs/design/gui.md#ds-39-起動と呼出境界) を参照する。
 
 ## ビルド・起動・テスト
 
@@ -52,12 +52,12 @@ anyver は、Node.js、Python、Go などの開発ツールを複数バージョ
 | 静的検査 | `go vet ./...` |
 | パッケージテスト | `go test ./...` |
 
-結合テスト、実機テスト、GUI の個別コマンドは未定。必要な環境と手順は、対応する実装・テスト仕様と CI 定義ができた時点で確認する。検証の区分と CI の計画は [docs/idea/10-roadmap.md](docs/idea/10-roadmap.md) の 9 節を参照する。
+配布用ビルドの手順は [DS-02](docs/specs/design/foundation.md#ds-02-ビルドと配布)、結合テストの実行方法と実機検証の範囲は [DS-04](docs/specs/design/foundation.md#ds-04-自動検証) を参照する。実行時に必要な環境と手順は、対応する実装・テスト仕様と CI 定義がそろった時点で確認する。
 
 ## 開発ルール
 
-- 該当する仕様書を正とする。[仕様書索引](docs/specs/README.md) から要求仕様を確認し、個別仕様が未整備の範囲は [設計資料の索引](docs/idea/README.md) から定義元を確認する。実装前に要求、アーキテクチャ、GUI の境界、実装計画と対象の仕様を読む。矛盾や不足は実装で補わず、決定を確認して関連仕様を更新する。
-- 仕様項目には文書種別を判別できる接頭辞と一意の番号を付ける。要求と決定の採番は [仕様書索引の ID の付け方](docs/specs/README.md#id-の付け方) に従い、既存 ID を維持する。仕様とテストの対応は `docs/specs/traceability.md` に記録する。新しい文書種別の接頭辞や採番の詳細は未定。
+- 該当する仕様書を正とする。[仕様書索引](docs/specs/README.md) から要求・実装・表示の該当仕様を確認し、個別仕様が未整備の範囲は [設計資料の索引](docs/idea/README.md) から定義元を確認する。実装前に要求、アーキテクチャ、GUI の境界、実装計画と対象の仕様を読む。矛盾や不足は実装で補わず、決定を確認して関連仕様を更新する。
+- 仕様項目の接頭辞と採番は [仕様書索引の ID の付け方](docs/specs/README.md#id-の付け方) に従う。既存 ID を維持し、廃止した ID も再利用しない。要求・実装・表示・テストの対応は `docs/specs/traceability.md` に記録する。
 - Go の変更は `gofmt` で整形し、既存の命名と依存の境界に従う。担当範囲の仕様だけを実装し、追加の機能、依存、抽象化が必要になった場合は仕様変更として扱う。
 - 受け入れ基準に対応するテストを実装と一緒に用意する。結合テストは外部回線に依存させず、実際の配布元や実機で確認する項目は手順と結果を記録する。テストを通すためにテストを削除したり条件を緩めたりしない。テスト固有の詳細ルールは `tests/` を作成した後に `tests/AGENTS.md` に置く。
 - 回答と作業報告は日本語で出力する。作業の進捗と引き継ぎは `docs/plans/` を参照する。
