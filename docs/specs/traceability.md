@@ -57,22 +57,27 @@
 
 ## E2E テストの対応
 
-[実行条件と対象外の扱い](testing/e2e.md)に従い、一連の操作で直接確認する ID を示す。表示の対象外は CLI・シェル・外部アプリの操作だけで AnyVer の GUI を使わないもの。要求単位の判定は上表のシステムテストで行う。
+[自動 11 件](testing/e2e-auto.md)・[手動 6 件](testing/e2e-manual.md) で対象要求 40 件を確認する。残る FR-14・FR-32・NFR-03・NFR-07 は[対象外の理由と代替確認](testing/e2e.md#対象外と代替確認)を参照。各行は手順で直接確認する ID に限る。表示の対象外は AnyVer の GUI を使わない操作。要求単位の判定は上表のシステムテストで行う。
 
 | E2E テスト ID | 要求 ID | 実装 ID | 表示 ID |
 | --- | --- | --- | --- |
 | [E2E-01](testing/e2e-auto.md#e2e-01) | FR-01、FR-02、FR-03、FR-05、FR-10、FR-12、FR-21、FR-22、FR-23、FR-24、NFR-01、NFR-02、NFR-05、NFR-09 | DS-04、DS-08、DS-09、DS-10、DS-11、DS-12、DS-13、DS-15、DS-16、DS-17、DS-18、DS-21、DS-26、DS-27、DS-29、DS-30、DS-31、DS-32 | 対象外 |
-| [E2E-02](testing/e2e-auto.md#e2e-02) | FR-01、FR-05、FR-07、FR-11、NFR-06、NFR-08 | DS-09、DS-12、DS-17、DS-18、DS-21、DS-33 | 対象外 |
-| [E2E-03](testing/e2e-auto.md#e2e-03) | FR-03、FR-04、FR-05、FR-08、NFR-04 | DS-09、DS-10、DS-11、DS-21、DS-22、DS-23、DS-25 | 対象外 |
+| [E2E-02](testing/e2e-auto.md#e2e-02) | FR-01、FR-05、FR-07、FR-11、NFR-06、NFR-08、NFR-09 | DS-04、DS-09、DS-12、DS-16、DS-17、DS-18、DS-21、DS-26、DS-27、DS-33 | 対象外 |
+| [E2E-03](testing/e2e-auto.md#e2e-03) | FR-03、FR-04、FR-05、NFR-04 | DS-09、DS-10、DS-11、DS-12、DS-21、DS-22、DS-23、DS-25 | 対象外 |
 | [E2E-04](testing/e2e-auto.md#e2e-04) | FR-05、FR-16、FR-17 | DS-09、DS-21、DS-22、DS-23 | 対象外 |
-| [E2E-05](testing/e2e-auto.md#e2e-05) | FR-03、FR-09、FR-15、FR-18 | DS-11、DS-21、DS-22、DS-26、DS-27、DS-33 | 対象外 |
-| [E2E-06](testing/e2e-auto.md#e2e-06) | FR-01、FR-03、FR-05、FR-06、NFR-08 | DS-09、DS-11、DS-17、DS-18、DS-21 | 対象外 |
-| [E2E-07](testing/e2e-auto.md#e2e-07) | FR-01、FR-07、FR-25、FR-33、NFR-05 | DS-08、DS-09、DS-11、DS-18、DS-19、DS-20、DS-21、DS-27 | 対象外 |
-| [E2E-08](testing/e2e-auto.md#e2e-08) | FR-05、FR-23、NFR-08 | DS-13、DS-17、DS-21、DS-26、DS-27、DS-34 | 対象外 |
-| [E2E-09](testing/e2e-manual.md#e2e-09) | FR-05、FR-10、FR-11、FR-26、NFR-01、NFR-02 | DS-21、DS-30、DS-31、DS-32、DS-33、DS-38 | 対象外 |
-| [E2E-10](testing/e2e-manual.md#e2e-10) | FR-03、FR-05、FR-19 | DS-09、DS-11、DS-21、DS-37 | 対象外 |
-| [E2E-11](testing/e2e-manual.md#e2e-11) | FR-01、FR-02、FR-03、FR-05、FR-11、FR-35 | DS-09、DS-11、DS-12、DS-16、DS-18、DS-21、DS-33、DS-39、DS-40 | UI-01、UI-02、UI-03、UI-04、UI-05 |
-| [E2E-12](testing/e2e-manual.md#e2e-12) | FR-23、FR-31、FR-33、FR-35、NFR-08 | DS-07、DS-13、DS-19、DS-20、DS-34、DS-39、DS-40 | UI-01、UI-03、UI-06、UI-07 |
+| [E2E-05](testing/e2e-auto.md#e2e-05) | FR-03、FR-09、FR-15、FR-18 | DS-07、DS-11、DS-21、DS-22、DS-26、DS-27、DS-33 | 対象外 |
+| [E2E-06](testing/e2e-auto.md#e2e-06) | FR-01、FR-02、FR-03、FR-05、FR-06、NFR-08、NFR-09 | DS-04、DS-09、DS-11、DS-12、DS-17、DS-18、DS-21、DS-26、DS-27 | 対象外 |
+| [E2E-07](testing/e2e-auto.md#e2e-07) | FR-01、FR-25、FR-33、NFR-05 | DS-08、DS-09、DS-11、DS-12、DS-18、DS-19、DS-20、DS-27 | 対象外 |
+| [E2E-08](testing/e2e-auto.md#e2e-08) | FR-05、FR-23、NFR-08 | DS-02、DS-12、DS-13、DS-17、DS-21、DS-26、DS-27、DS-34 | 対象外 |
+| [E2E-09](testing/e2e-manual.md#e2e-09) | FR-05、FR-10、FR-11、FR-26、NFR-01、NFR-02 | DS-08、DS-13、DS-21、DS-30、DS-31、DS-32、DS-33、DS-38 | 対象外 |
+| [E2E-10](testing/e2e-manual.md#e2e-10) | FR-03、FR-05、FR-19、FR-34 | DS-09、DS-11、DS-14、DS-21、DS-37 | 対象外 |
+| [E2E-11](testing/e2e-manual.md#e2e-11) | FR-01、FR-02、FR-03、FR-05、FR-11、FR-35 | DS-05、DS-09、DS-11、DS-12、DS-16、DS-18、DS-21、DS-33、DS-39、DS-40 | UI-01、UI-02、UI-03、UI-04、UI-05 |
+| [E2E-12](testing/e2e-manual.md#e2e-12) | FR-23、FR-31、FR-33、FR-35、NFR-06、NFR-08 | DS-07、DS-13、DS-16、DS-19、DS-20、DS-34、DS-39、DS-40 | UI-01、UI-03、UI-06、UI-07 |
+| [E2E-13](testing/e2e-auto.md#e2e-13) | FR-05、FR-10、FR-22、NFR-01、NFR-02、NFR-05 | DS-04、DS-08、DS-18、DS-21、DS-29、DS-30、DS-31、DS-32 | 対象外 |
+| [E2E-14](testing/e2e-auto.md#e2e-14) | FR-05、FR-11、FR-13、FR-30、NFR-06 | DS-02、DS-03、DS-08、DS-09、DS-12、DS-13、DS-21、DS-33 | 対象外 |
+| [E2E-15](testing/e2e-auto.md#e2e-15) | FR-01、FR-08、FR-11、FR-20 | DS-09、DS-10、DS-12、DS-16、DS-17、DS-18、DS-23、DS-24、DS-33、DS-35 | 対象外 |
+| [E2E-16](testing/e2e-manual.md#e2e-16) | FR-03、FR-05、FR-27、FR-28 | DS-11、DS-21、DS-22、DS-25、DS-35、DS-36 | 対象外 |
+| [E2E-17](testing/e2e-manual.md#e2e-17) | FR-03、FR-06、FR-10、FR-11、FR-25、FR-29 | DS-11、DS-19、DS-21、DS-30、DS-31、DS-33、DS-36 | 対象外 |
 
 ## 要求本文と既存資料
 
