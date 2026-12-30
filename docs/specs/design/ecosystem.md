@@ -15,14 +15,14 @@
 | dotnet | dotnet の内蔵処理で SDK の URL と SHA-512 を取得。DOTNET_ROOT は I、CLI ホームは D/home、NuGet は D/nuget-packages と C/nuget-http。多段探索と PATH 自動追加を無効にし D/home/.dotnet/tools を共有。 |
 | rust | manifests.txt の版を抽出し下記 rustup を呼ぶ。D/cargo/bin を共有し RUSTUP_TOOLCHAIN を `V-host` に固定する。 |
 | cmake・ninja | タグから対象を選ぶ。CMake はリリースの SHA-256 一覧、Ninja は GitHub の digest。Windows の Ninja 1.11 以降は ninja に console_utf8。 |
-| winlibs・winlibs-llvm | タグと配布名で LLVM 有無を分け .sha256 の先頭語で照合。両者とも GCC 13 以降の gcc・g++・c++・cpp・gfortran と対応するターゲット接頭辞付きだけを console_utf8 に含める。LLVM 付きは LIBCLANG_PATH を I/bin にする。 |
+| winlibs・winlibs-llvm | 両者ともスレッド方式が `win32` の配布物は除く（DEC-62）。`winlibs` は LLVM の版を含まないタグから LLVM なしの配布物を選ぶ。LLVM の版を含むタグにしかない LLVM なしの配布物は現行では除く（V-16）。`winlibs-llvm` は LLVM を含む配布物に限る。両者とも .sha256 の先頭語で照合。両者とも GCC 13 以降の gcc・g++・c++・cpp・gfortran と対応するターゲット接頭辞付きだけを console_utf8 に含める。LLVM 付きは LIBCLANG_PATH を I/bin にする。 |
 | pnpm | 12.0.0 以降のタグと GitHub の digest。直下のネイティブ実体と dist を保持。pn は pnpm、pnpx・pnx は pnpm に dlx を付ける。保存先は DS-36。 |
 | dart・flutter | 各 JSON 一覧から取得。Dart は .sha256sum、Flutter は一覧の sha256。各々の PUB_CACHE を D/pub-cache にし、同 bin を共有。両者が有効な `exec` と `env` は dart 側の値を採る。 |
 | android-sdk | android-sdk 内蔵処理が配布 XML から URL と SHA-1 を返す。cmdline-tools/latest 配下へ移し bin、platform-tools、emulator を走査。ANDROID_HOME は I、ANDROID_USER_HOME は D/user。JAVA_HOME・ANDROID_SDK_ROOT を除く。requires に java を指定。 |
 
 `auto_reshim` は既定 false。go・node・python・dotnet・rust・pnpm・dart・flutter・android-sdk で有効にする。`default_version` は公開ごとに見直し、node・java・dotnet は最新 LTS 系列、python は新系列公開後およそ半年を前系列とする暫定方針（V-42）、他は未指定とする。`plain_path` は両 WinLibs・flutter・android-sdk に指定する。
 
-rustup は Windows の x86_64-pc-windows-gnu（既定）と msvc 版、Linux の x86_64-unknown-linux-gnu だけを受け付ける。RUSTUP_HOME と CARGO_HOME を D/rustup、D/cargo に設定。未配置なら host 対応の rustup-init を SHA-256 検証後、`--no-modify-path --default-toolchain none --profile minimal` で初期化する。自己更新を止め、同梱定義は `rustup toolchain install V-host --profile default` で指定版を導入する。Windows GNU で D/cargo/config.toml がない場合のみ [Rust の設定例](../../idea/08-tools.md)の対象別 rustflags で3つのリンカー引数を設定し、場所と内容を知らせる。既存ファイルを上書きしない。I/anyver-rustup.txt には目印として `V-host` の1行だけを書き、中継コマンド名を base に返す。単版削除は導入記録の options に保存した host で `rustup toolchain uninstall` を呼ぶ。
+rustup は Windows の x86_64-pc-windows-gnu（既定）と msvc 版、Linux の x86_64-unknown-linux-gnu だけを受け付ける。RUSTUP_HOME と CARGO_HOME を D/rustup、D/cargo に設定。未配置なら host 対応の rustup-init を SHA-256 検証後、`-y --no-modify-path --default-toolchain none --profile minimal --default-host <host>` で初期化する。自己更新を止め、同梱定義は `rustup toolchain install V-host --profile default` で指定版を導入する。Windows GNU で D/cargo/config.toml がない場合のみ [Rust の設定例](../../idea/08-tools.md)の対象別 rustflags で3つのリンカー引数を設定し、場所と内容を知らせる。既存ファイルを上書きしない。I/anyver-rustup.txt には目印として `V-host` の1行だけを書き、中継コマンド名を base に返す。単版削除は導入記録の options に保存した host で `rustup toolchain uninstall` を呼ぶ。
 
 新規導入時のみ [準備資料第7.1節](../../idea/13-tool-setup.md)の対象に notes を表示する。Rust は Windows の C/C++ 連携または Linux の C コンパイラー、両 WinLibs はグローバル設定と競合、Linux の .NET は必要なパッケージ、Flutter は Git と Windows のプラグイン要件、Android はライセンス同意と連携手順を案内する。他には付けない。日本語がなければ英語、`-q` では抑止。OS 側の準備と任意設定は変更せず DS-38 で案内する。
 
